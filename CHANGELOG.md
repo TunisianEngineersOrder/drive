@@ -8,6 +8,10 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Fixed
+
+- 🐛(backend) accept the filenames written in a non-latin script
+
 ## [v1.4.0] - 2026-12-21
 
 ### Added

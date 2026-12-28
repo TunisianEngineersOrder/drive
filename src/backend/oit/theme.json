@@ -1,0 +1,19 @@
+{
+  "footer": {
+    "default": {
+      "externalLinks": [
+        { "label": "oit.org.tn", "href": "https://www.oit.org.tn/" }
+      ],
+      "license": {
+        "label": "Logiciel libre LaSuite Drive, adapté par l'Ordre des Ingénieurs Tunisiens.",
+        "link": { "label": "Code source", "href": "https://github.com/TunisianEngineersOrder/drive" }
+      }
+    },
+    "en": {
+      "license": {
+        "label": "Free software LaSuite Drive, adapted by the Tunisian Engineers Order.",
+        "link": { "label": "Source code", "href": "https://github.com/TunisianEngineersOrder/drive" }
+      }
+    }
+  }
+}

@@ -1285,6 +1285,9 @@ class Base(Configuration):
         default=500, environ_name="SHARE_IMPORT_FILE_MAX_ROWS", environ_prefix=None
     )
 
+    # OIT: groups an item can be shared with, {identifier: display name}
+    OIT_TEAMS = values.DictValue({}, environ_name="OIT_TEAMS", environ_prefix=None)
+
     # Frontend
     FRONTEND_THEME = values.Value(None, environ_name="FRONTEND_THEME", environ_prefix=None)
     FRONTEND_MORE_LINK = values.Value(

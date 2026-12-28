@@ -48,6 +48,14 @@ import {
   getLinkExpirationReset,
 } from "@/features/explorer/utils/linkExpiration";
 import posthog from "posthog-js";
+import {
+  getTeamId,
+  isTeam,
+  searchTeams,
+  teamToUser,
+  useTeams,
+  withTeamsAsUsers,
+} from "@/features/oit/teams";
 import { createImportRoleResolver } from "@/features/explorer/utils/shareImport";
 
 type WorkspaceShareModalProps = {
@@ -90,7 +98,12 @@ export const ItemShareModal = ({
   // A restriction's target can be readable through a link without granting
   // access to its member list. Wait for the target's own permissions.
   const canViewAccesses = isOpen && !!item?.abilities.accesses_view;
-  const { data } = useItemAccesses(itemId, canViewAccesses);
+  const { data: accesses } = useItemAccesses(itemId, canViewAccesses);
+  const { data: teams } = useTeams(canViewAccesses);
+  const data = useMemo(
+    () => accesses && withTeamsAsUsers(accesses, teams ?? [], t("oit.team")),
+    [accesses, teams, t],
+  );
 
   const { data: invitations, hasNextPage: hasNextInvitations } =
     useInfiniteItemInvitations(itemId, canViewAccesses);
@@ -158,6 +171,17 @@ export const ItemShareModal = ({
     }
   }, [users]);
 
+  const searchResult = useMemo(
+    () =>
+      users && [
+        ...searchTeams(teams ?? [], queryValue).map((team) =>
+          teamToUser(team, t("oit.team")),
+        ),
+        ...users,
+      ],
+    [users, teams, queryValue, t],
+  );
+
   const onInviteUser = async (users: User[], role: Role) => {
     const inviteByEmail = users.filter((user) => user.email === user.id);
     const inviteByUsername = users.filter((user) => user.email !== user.id);
@@ -165,7 +189,7 @@ export const ItemShareModal = ({
     const promises = inviteByUsername.map((user) =>
       createAccess({
         itemId: itemId,
-        userId: user.id,
+        ...(isTeam(user) ? { team: getTeamId(user) } : { userId: user.id }),
         role: role as Role,
       }),
     );
@@ -424,14 +448,14 @@ export const ItemShareModal = ({
               itemId: itemId,
               accessId: access.id,
               role: role as Role,
-              user_id: access.user.id,
+              user_id: isTeam(access.user) ? undefined : access.user.id,
             });
           }
         }}
         onSearchUsers={onSearch}
         hasNextMembers={false}
         hasNextInvitations={hasNextInvitations}
-        searchUsersResult={queryValue === "" ? undefined : users}
+        searchUsersResult={queryValue === "" ? undefined : searchResult}
         onInviteUser={(users, role) => onInviteUser(users, role as Role)}
         accessRoleTopMessage={(access) => {
           const availableRoles = access.abilities.set_role_to;

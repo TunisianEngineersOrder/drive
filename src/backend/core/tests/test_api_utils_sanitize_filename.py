@@ -48,6 +48,21 @@ def test_api_utils_sanitize_filename_illegal_chars_replaced(illegal_char):
     assert result == "myfile.txt"
 
 
+@pytest.mark.parametrize(
+    "filename,expected_filename",
+    [
+        ("تقرير.pdf", "file.pdf"),
+        ("报告.docx", "file.docx"),
+        ("отчет", "file"),
+        # What can be converted is kept
+        ("تقرير 2026.pdf", "2026.pdf"),
+    ],
+)
+def test_api_utils_sanitize_filename_non_latin(filename, expected_filename):
+    """A name written in a non-latin script should be accepted."""
+    assert sanitize_filename(filename) == expected_filename
+
+
 @pytest.mark.parametrize("filename", ["!@#$%^&*().txt", "   .md", "  "])
 def test_api_utils_sanitize_filename_resulting_in_empty_name_raise_an_exception(
     filename,

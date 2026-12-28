@@ -20,6 +20,8 @@ from core.enums import UploadScreeningMode
 
 logger = logging.getLogger(__name__)
 
+FALLBACK_FILENAME = "file"
+
 
 def flat_to_nested(items):
     """
@@ -303,8 +305,12 @@ def sanitize_filename(filename):
     """
     Sanitize a filename to be compliant to use on filesystem.
 
+    A name written only in a non-latin script (Arabic, Chinese, ...) has nothing left
+    once converted to ASCII, it is then replaced by a generic one. The item title keeps
+    the original name.
     """
     name, extension = splitext(filename)
+    has_alphanumeric = any(char.isalnum() for char in name)
     #  Convert to ASCII. Taken from the django slugify helper.
     # Remove unwanted characters like emoji.
     name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
@@ -317,6 +323,9 @@ def sanitize_filename(filename):
     name = re.sub(r"(?u)[^-\w.]", "", name)
     # strip control characters (0x00–0x1f, 0x7f)
     name = re.sub(r"[\x00-\x1f\x7f]", "", name)
+
+    if not name and has_alphanumeric:
+        name = FALLBACK_FILENAME
 
     if not name:
         raise ValidationError("filename is empty once sanitized and it is not allowed")

@@ -44,6 +44,7 @@ def test_api_items_export_anonymous_public():
         type=models.ItemTypeChoices.FILE,
         update_upload_state=models.ItemUploadStateChoices.READY,
         upload_bytes=b"hello",
+        title="hello.txt",
         upload_bytes__filename="hello.txt",
     )
 
@@ -90,6 +91,7 @@ def test_api_items_export_related(via, mock_user_teams):
         type=models.ItemTypeChoices.FILE,
         update_upload_state=models.ItemUploadStateChoices.READY,
         upload_bytes=b"# readme",
+        title="readme.md",
         upload_bytes__filename="readme.md",
     )
 
@@ -139,6 +141,7 @@ def test_api_items_export_preserves_hierarchy():
         type=models.ItemTypeChoices.FILE,
         update_upload_state=models.ItemUploadStateChoices.READY,
         upload_bytes=b"top",
+        title="top.txt",
         upload_bytes__filename="top.txt",
     )
     factories.ItemFactory(
@@ -146,6 +149,7 @@ def test_api_items_export_preserves_hierarchy():
         type=models.ItemTypeChoices.FILE,
         update_upload_state=models.ItemUploadStateChoices.READY,
         upload_bytes=b"nested",
+        title="nested.txt",
         upload_bytes__filename="nested.txt",
     )
 
@@ -170,6 +174,7 @@ def test_api_items_export_skips_soft_deleted_descendants():
         type=models.ItemTypeChoices.FILE,
         update_upload_state=models.ItemUploadStateChoices.READY,
         upload_bytes=b"keep",
+        title="keep.txt",
         upload_bytes__filename="keep.txt",
     )
     drop = factories.ItemFactory(
@@ -177,6 +182,7 @@ def test_api_items_export_skips_soft_deleted_descendants():
         type=models.ItemTypeChoices.FILE,
         update_upload_state=models.ItemUploadStateChoices.READY,
         upload_bytes=b"drop",
+        title="drop.txt",
         upload_bytes__filename="drop.txt",
     )
     drop.soft_delete()
@@ -210,11 +216,13 @@ def test_api_items_export_skips_non_uploaded_files(upload_state):
         type=models.ItemTypeChoices.FILE,
         update_upload_state=models.ItemUploadStateChoices.READY,
         upload_bytes=b"ready",
+        title="ready.txt",
         upload_bytes__filename="ready.txt",
     )
     factories.ItemFactory(
         parent=folder,
         type=models.ItemTypeChoices.FILE,
+        title="busy.txt",
         filename="busy.txt",
         upload_state=upload_state,
     )
@@ -240,6 +248,7 @@ def test_api_items_export_file_missing_from_storage():
         type=models.ItemTypeChoices.FILE,
         update_upload_state=models.ItemUploadStateChoices.READY,
         upload_bytes=b"kept",
+        title="kept.txt",
         upload_bytes__filename="kept.txt",
     )
     orphan = factories.ItemFactory(
@@ -247,6 +256,7 @@ def test_api_items_export_file_missing_from_storage():
         type=models.ItemTypeChoices.FILE,
         update_upload_state=models.ItemUploadStateChoices.READY,
         upload_bytes=b"gone",
+        title="gone.txt",
         upload_bytes__filename="gone.txt",
     )
     default_storage.delete(orphan.file_key)
@@ -273,6 +283,7 @@ def test_api_items_export_skips_restrictions():
         type=models.ItemTypeChoices.FILE,
         update_upload_state=models.ItemUploadStateChoices.READY,
         upload_bytes=b"kept",
+        title="kept.txt",
         upload_bytes__filename="kept.txt",
     )
     restricted = factories.ItemFactory(parent=folder, type=models.ItemTypeChoices.FOLDER)

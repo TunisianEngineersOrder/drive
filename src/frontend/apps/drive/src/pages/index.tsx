@@ -18,6 +18,7 @@ import {
   Toaster,
   ToasterItem,
 } from "@/features/ui/components/toaster/Toaster";
+import { IS_OIT } from "@/features/oit/brand";
 import { useConfig } from "@/features/config/ConfigProvider";
 import { useThemeCustomization } from "@/hooks/useThemeCustomization";
 import { Feedback } from "@/features/feedback/Feedback";
@@ -160,7 +161,7 @@ const HomePageLayout = ({ children }: { children: React.ReactNode }) => {
       leftPanelFooter={<LeftPanelFooter />}
       icon={
         <div className="drive__header__left">
-          <img src={logoGouv.src} alt="" />
+          {!IS_OIT && <img src={logoGouv.src} alt="" />}
           <div className="drive__header__logo" />
           <Feedback />
         </div>

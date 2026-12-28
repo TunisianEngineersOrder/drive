@@ -1,0 +1,34 @@
+/* OIT colours and logo. Palette: OIT's design tokens, navy #243883 is the brand
+   colour. The components read these variables, nothing else has to change. */
+[data-brand="oit"],
+[data-brand="oit"] body {
+  --c--globals--colors--logo-1-light: #243883;
+  --c--globals--colors--logo-2-light: #243883;
+  --c--globals--colors--brand-050: #f3f5fc;
+  --c--globals--colors--brand-100: #e6e9f6;
+  --c--globals--colors--brand-150: #d3d9ef;
+  --c--globals--colors--brand-200: #c3cbe8;
+  --c--globals--colors--brand-250: #b4bde2;
+  --c--globals--colors--brand-300: #9da9d6;
+  --c--globals--colors--brand-350: #8696cb;
+  --c--globals--colors--brand-400: #6f80c0;
+  --c--globals--colors--brand-450: #5c6eb4;
+  --c--globals--colors--brand-500: #4a5ca8;
+  --c--globals--colors--brand-550: #243883;
+  --c--globals--colors--brand-600: #203277;
+  --c--globals--colors--brand-650: #1c2c69;
+  --c--globals--colors--brand-700: #192760;
+  --c--globals--colors--brand-750: #172356;
+  --c--globals--colors--brand-800: #131d49;
+  --c--globals--colors--brand-850: #101839;
+  --c--globals--colors--brand-900: #0c1229;
+  --c--globals--colors--brand-950: #080c1c;
+  --c--components--logo--src: url("/assets/oit/logo.svg");
+  --c--components--logo-icon--src: url("/assets/oit/emblem.png");
+}
+
+/* "Learn more" and "Try it now" have nowhere to go here. */
+[data-brand="oit"] .c__hero__buttons > div:nth-child(2),
+[data-brand="oit"] #anonymous-cta-try-out {
+  display: none;
+}

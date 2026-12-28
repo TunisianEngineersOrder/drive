@@ -73,7 +73,9 @@ jobs:
           file: ${{ matrix.file }}
           target: ${{ matrix.target }}
           platforms: linux/amd64
-          build-args: DOCKER_USER=1001:127
+          build-args: |
+            DOCKER_USER=1001:127
+            OIT_BRAND=true
           push: ${{ env.PUBLISH }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

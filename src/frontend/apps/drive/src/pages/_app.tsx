@@ -23,6 +23,7 @@ import {
 
 import "../styles/globals.scss";
 import "../features/i18n/initI18n";
+import { IS_OIT, OIT_FAVICON } from "@/features/oit/brand";
 import {
   addToast,
   ToasterItem,
@@ -137,7 +138,11 @@ const MyAppInner = ({ Component, pageProps }: AppPropsWithLayout) => {
         <title>{t("app_title")}</title>
         <link
           rel="icon"
-          href={removeQuotes(themeTokens.components.favicon.src)}
+          href={
+            IS_OIT
+              ? OIT_FAVICON
+              : removeQuotes(themeTokens.components.favicon.src)
+          }
           type="image/png"
         />
       </Head>

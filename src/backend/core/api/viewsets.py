@@ -2608,12 +2608,14 @@ class ItemAccessViewSet(
                 "Only owners of an item can assign other users as owners."
             )
 
-        # Look for the max ancestors role of the item for the current user.
+        # Look for the max ancestors role of the item for the targeted user or team.
         ancestor_qs = (self.item.ancestors() | models.Item.objects.filter(pk=self.item.pk)).filter(
             ancestors_deleted_at__isnull=True
         )
         ancestors_roles = models.ItemAccess.objects.filter(
-            item__in=ancestor_qs, user=serializer.validated_data.get("user")
+            item__in=ancestor_qs,
+            user=serializer.validated_data.get("user"),
+            team=serializer.validated_data.get("team", ""),
         ).values_list("role", flat=True)
         max_ancestors_role = models.RoleChoices.max(*ancestors_roles)
 

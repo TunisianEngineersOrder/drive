@@ -19,6 +19,7 @@ and this project adheres to
 
 - 🐛(backend) accept the filenames written in a non-latin script
 - 🐛(backend) name the exported files after their title in the folder archive
+- 🐛(backend) allow sharing an item with several groups
 
 ## [v1.4.0] - 2026-12-21
 

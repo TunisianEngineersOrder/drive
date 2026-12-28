@@ -2,14 +2,16 @@ import { LinkReach, LinkRole, Role } from "../types";
 
 export type DTOCreateAccess = {
   itemId: string;
-  userId: string;
+  // Either a user or a group
+  userId?: string;
+  team?: string;
   role: Role;
 };
 
 export type DTOUpdateAccess = {
   itemId: string;
   accessId: string;
-  user_id: string;
+  user_id?: string;
   role: Role;
 };
 

@@ -210,6 +210,7 @@ export class StandardDriver extends Driver {
       method: "POST",
       body: JSON.stringify({
         user_id: data.userId,
+        team: data.team,
         role: data.role,
       }),
     });

@@ -1,6 +1,8 @@
 import type { InitOptions } from "i18next";
 
 import { DEFAULT_LANGUAGE, LANGUAGES_ALLOWED } from "./conf";
+import { IS_OIT } from "@/features/oit/brand";
+import { withOitTranslations } from "@/features/oit/translations";
 import resources from "./translations.json";
 
 /**
@@ -9,8 +11,8 @@ import resources from "./translations.json";
  * ship rather than a copy of them.
  */
 export const i18nOptions: InitOptions = {
-  resources,
-  fallbackLng: DEFAULT_LANGUAGE,
+  resources: withOitTranslations(resources),
+  fallbackLng: IS_OIT ? "fr-fr" : DEFAULT_LANGUAGE,
   // Browsers are free to announce a language without a region: Firefox in
   // French sends "fr" where Chrome sends "fr-FR". Declaring what we ship lets
   // i18next widen a bare code to the variant we have, instead of falling all
@@ -22,7 +24,8 @@ export const i18nOptions: InitOptions = {
   // BCP 47 one ("fr-FR") that i18next would otherwise produce.
   lowerCaseLng: true,
   detection: {
-    order: ["cookie", "navigator"],
+    // OIT works in French whatever the browser says, until the user chooses
+    order: IS_OIT ? ["cookie"] : ["cookie", "navigator"],
     caches: ["cookie"],
     lookupCookie: "drive_language",
     cookieMinutes: 525600,

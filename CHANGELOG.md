@@ -11,6 +11,7 @@ and this project adheres to
 ### Fixed
 
 - 🐛(backend) accept the filenames written in a non-latin script
+- 🐛(backend) name the exported files after their title in the folder archive
 
 ## [v1.4.0] - 2026-12-21
 

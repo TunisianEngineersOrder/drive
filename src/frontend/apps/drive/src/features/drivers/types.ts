@@ -269,6 +269,10 @@ export type ApiConfig = {
   };
   FRONTEND_THEME?: string;
   FRONTEND_HIDE_GAUFRE?: boolean;
+  /** OIT: applications of the menu in the header, {identifier: address} */
+  OIT_APPS?: Record<string, string>;
+  /** OIT: whether a meeting can be started from here */
+  OIT_MEET_ENABLED?: boolean;
   FRONTEND_SILENT_LOGIN_ENABLED?: boolean;
   FRONTEND_EXTERNAL_HOME_URL?: string;
   FRONTEND_RELEASE_NOTE_ENABLED?: boolean;

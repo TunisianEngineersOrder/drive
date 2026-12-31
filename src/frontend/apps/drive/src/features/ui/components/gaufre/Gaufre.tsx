@@ -5,6 +5,8 @@ import {
 } from "../../cunningham/useCunninghamTheme";
 import { useConfig } from "@/features/config/ConfigProvider";
 import { useAppContext } from "@/pages/_app";
+import { AppsMenu } from "@/features/oit/AppsMenu";
+import { listApps } from "@/features/oit/apps";
 
 export const Gaufre = () => {
   const { config } = useConfig();
@@ -13,6 +15,11 @@ export const Gaufre = () => {
   const theme = useCunninghamTheme();
   const widgetPath = removeQuotes(theme.components.gaufre.widgetPath);
   const apiUrl = removeQuotes(theme.components.gaufre.apiUrl);
+
+  // OIT: our own menu, when the instance names its applications
+  if (listApps(config?.OIT_APPS).length) {
+    return <AppsMenu />;
+  }
 
   if (hideGaufre) {
     return null;

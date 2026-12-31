@@ -9,6 +9,7 @@ import {
   ExplorerCreateFileType,
 } from "../components/modals/ExplorerCreateFileModal";
 import { ExplorerCreateFolderModal } from "../components/modals/ExplorerCreateFolderModal";
+import { useMeetingMenuItem } from "@/features/oit/meeting";
 import { useState } from "react";
 import { useRouter } from "next/router";
 import { isMyFilesRoute } from "@/utils/defaultRoutes";
@@ -59,6 +60,7 @@ export const useCreateMenuItems = ({
       getCannotUploadReasonDescription(entitlements?.can_upload.reason) ??
       t("entitlements.can_upload.cannot_upload"));
 
+  const meetingMenuItem = useMeetingMenuItem();
   const createFolderModal = useModal();
   const [createFileModalType, setCreateFileModalType] =
     useState<ExplorerCreateFileType>(ExplorerCreateFileType.DOC);
@@ -137,6 +139,10 @@ export const useCreateMenuItems = ({
         subText: cannotUploadReason,
       },
     );
+  }
+
+  if (includeCreate && meetingMenuItem.length) {
+    items.push({ type: "separator" }, ...meetingMenuItem);
   }
 
   const modals = (

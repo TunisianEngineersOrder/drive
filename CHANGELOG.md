@@ -14,6 +14,8 @@ and this project adheres to
   `OIDC_TEAMS_CLAIM`
 - ✨(oit) share an item with a group of the identity provider
 - 💄(oit) give the application OIT's name, look and language
+- ✨(oit) add a menu of the applications in the header
+- ✨(oit) start a Meet meeting from the explorer
 
 ### Fixed
 

@@ -100,6 +100,8 @@ def test_api_config(is_authenticated):
         ],
         "LANGUAGE_CODE": "en-us",
         "MEDIA_BASE_URL": "http://testserver/",
+        "OIT_APPS": {},
+        "OIT_MEET_ENABLED": False,
         "POSTHOG_KEY": "132456",
         "POSTHOG_HOST": "https://eu.i.posthog-test.com",
         "SDK_ENABLED": True,

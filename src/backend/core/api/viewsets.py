@@ -76,6 +76,8 @@ from wopi.services import access as access_service
 from wopi.tasks.conversion import convert_file
 from wopi.utils import compute_wopi_launch_url, get_wopi_client_config
 
+from oit.meetings import is_enabled as is_meet_enabled
+
 from . import deletion_serializers, permissions, serializers, utils
 from .filters import (
     ItemFilter,
@@ -2890,6 +2892,7 @@ class ConfigView(drf.views.APIView):
             "FRONTEND_CSS_URL",
             "FRONTEND_JS_URL",
             "MEDIA_BASE_URL",
+            "OIT_APPS",
             "POSTHOG_KEY",
             "POSTHOG_HOST",
             "LANGUAGES",
@@ -2904,6 +2907,7 @@ class ConfigView(drf.views.APIView):
                 dict_settings[setting] = getattr(settings, setting)
 
         dict_settings["ITEM_SOURCE_APPS"] = get_configured_apps()
+        dict_settings["OIT_MEET_ENABLED"] = is_meet_enabled()
         dict_settings["theme_customization"] = self._load_theme_customization()
 
         return drf.response.Response(dict_settings)

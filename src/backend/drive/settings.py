@@ -1287,6 +1287,14 @@ class Base(Configuration):
 
     # OIT: groups an item can be shared with, {identifier: display name}
     OIT_TEAMS = values.DictValue({}, environ_name="OIT_TEAMS", environ_prefix=None)
+    # OIT: the applications of the menu in the header, {identifier: address}
+    OIT_APPS = values.DictValue({}, environ_name="OIT_APPS", environ_prefix=None)
+    # OIT: start a Meet meeting from Drive. Off unless the three are set.
+    OIT_MEET_API_URL = values.Value(None, environ_name="OIT_MEET_API_URL", environ_prefix=None)
+    OIT_MEET_CLIENT_ID = values.Value(None, environ_name="OIT_MEET_CLIENT_ID", environ_prefix=None)
+    OIT_MEET_CLIENT_SECRET = SecretFileValue(
+        None, environ_name="OIT_MEET_CLIENT_SECRET", environ_prefix=None
+    )
 
     # Frontend
     FRONTEND_THEME = values.Value(None, environ_name="FRONTEND_THEME", environ_prefix=None)
